@@ -1,4 +1,4 @@
-# Setting up job-radar
+# Setting up daily-job-shortlist
 
 The README's quickstart is the short version. This is the long one: every
 prerequisite, every config field and what the loader does when it's wrong, the tracker
@@ -51,8 +51,8 @@ kill rules, comp floor and claim ledger on a machine whose virtualenv or Python 
 can't load them.
 
 ```bash
-git clone <this-repo>
-cd job-radar
+git clone https://github.com/derrtaderr/daily-job-shortlist.git
+cd daily-job-shortlist
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 git config core.hooksPath .githooks      # activates the pre-commit privacy check
