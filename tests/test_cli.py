@@ -4,6 +4,7 @@ refuses to do when something is wrong.
 Every fixture here is synthetic — fictional employers for the example persona
 (a data engineer), fictional posting URLs under example.com.
 """
+import datetime
 import shutil
 from pathlib import Path
 
@@ -64,12 +65,14 @@ def test_second_run_skips_rows_already_in_state(tmp_path, capsys):
 
 
 def test_run_suppresses_companies_named_in_the_tracker(tmp_path):
+    # Relative to today: a fixed date ages out of closed_window_days.
+    closed = datetime.date.today() - datetime.timedelta(days=30)
     tracker = tmp_path / "tracker.md"
     tracker.write_text(
         "## Active\n\n| Company | Role |\n|---|---|\n"
         "| Cobalt Grid | Data Engineer |\n\n"
         "## Closed\n\n| Company | Role | Date closed |\n|---|---|---|\n"
-        "| Harborlight Data | Data Engineer | 2026-09-01 |\n")
+        f"| Harborlight Data | Data Engineer | {closed} |\n")
     cfg_dir = _config(tmp_path, tracker="./tracker.md")
     rows = _rows("Cobalt Grid", "Harborlight Data", "Tessellate Labs")
 
