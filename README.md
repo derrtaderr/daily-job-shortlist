@@ -1,4 +1,4 @@
-# job-radar
+# daily-job-shortlist
 
 A deterministic job-search radar and application workbench: it scrapes fresh postings,
 kills the ones your standing rules reject — visibly, quoting the line of the posting that
@@ -15,8 +15,8 @@ Status: pre-release.
 ## Quickstart
 
 ```bash
-git clone <this-repo>
-cd job-radar
+git clone https://github.com/derrtaderr/daily-job-shortlist.git
+cd daily-job-shortlist
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 git config core.hooksPath .githooks
